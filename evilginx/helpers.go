@@ -52,7 +52,7 @@ func AddPhishUrlParams(base_url *url.URL, params url.Values, base_key string) {
 			key_arg = strings.ToLower(GenRandomString(rand.Intn(3) + 1))
 			args := base_url.Query()
 			key_duplicate := false
-			for k, _ := range args {
+			for k := range args {
 				if key_arg == k {
 					key_duplicate = true
 					break

@@ -6,55 +6,55 @@ import (
 
 // PhishletConfig represents configuration for an Evilginx phishlet
 type PhishletConfig struct {
-	Name           string              `json:"name"`
-	Author         string              `json:"author"`
-	MinVersion     string              `json:"min_version"`
-	ProxyHosts     []ProxyHost         `json:"proxy_hosts"`
-	SubFilters     []SubFilter         `json:"sub_filters"`
-	AuthTokens     []AuthToken         `json:"auth_tokens"`
-	Credentials    CredentialConfig    `json:"credentials"`
-	LoginURL       string              `json:"login_url"`
-	ForcePost      bool                `json:"force_post"`
-	CustomJS       string              `json:"custom_js,omitempty"`
+	Name        string           `json:"name"`
+	Author      string           `json:"author"`
+	MinVersion  string           `json:"min_version"`
+	ProxyHosts  []ProxyHost      `json:"proxy_hosts"`
+	SubFilters  []SubFilter      `json:"sub_filters"`
+	AuthTokens  []AuthToken      `json:"auth_tokens"`
+	Credentials CredentialConfig `json:"credentials"`
+	LoginURL    string           `json:"login_url"`
+	ForcePost   bool             `json:"force_post"`
+	CustomJS    string           `json:"custom_js,omitempty"`
 }
 
 // ProxyHost defines a host to proxy
 type ProxyHost struct {
-	PhishSub   string `json:"phish_sub"`
-	OrigSub    string `json:"orig_sub"`
-	Domain     string `json:"domain"`
-	Session    bool   `json:"session"`
-	IsLanding  bool   `json:"is_landing"`
+	PhishSub  string `json:"phish_sub"`
+	OrigSub   string `json:"orig_sub"`
+	Domain    string `json:"domain"`
+	Session   bool   `json:"session"`
+	IsLanding bool   `json:"is_landing"`
 }
 
 // SubFilter defines string substitutions
 type SubFilter struct {
-	TriggerDomains []string      `json:"triggers_on"`
-	OrigSub        string        `json:"orig_sub"`
-	Domain         string        `json:"domain"`
-	Search         string        `json:"search"`
-	Replace        string        `json:"replace"`
-	Mimes          []string      `json:"mimes"`
-	RegExp         bool          `json:"regexp,omitempty"`
+	TriggerDomains []string `json:"triggers_on"`
+	OrigSub        string   `json:"orig_sub"`
+	Domain         string   `json:"domain"`
+	Search         string   `json:"search"`
+	Replace        string   `json:"replace"`
+	Mimes          []string `json:"mimes"`
+	RegExp         bool     `json:"regexp,omitempty"`
 }
 
 // AuthToken defines authentication tokens to capture
 type AuthToken struct {
-	Domain   string   `json:"domain"`
-	Keys     []string `json:"keys"`
-	Type     string   `json:"type"` // cookie, local_storage, auth_header
+	Domain string   `json:"domain"`
+	Keys   []string `json:"keys"`
+	Type   string   `json:"type"` // cookie, local_storage, auth_header
 }
 
 // CredentialConfig defines credential capture settings
 type CredentialConfig struct {
-	Username CredentialField `json:"username"`
-	Password CredentialField `json:"password"`
+	Username CredentialField   `json:"username"`
+	Password CredentialField   `json:"password"`
 	Custom   []CredentialField `json:"custom,omitempty"`
 }
 
 // CredentialField defines how to capture a credential field
 type CredentialField struct {
-	Key   string `json:"key"`
+	Key    string `json:"key"`
 	Search string `json:"search"`
 	Type   string `json:"type"` // post, json
 }
