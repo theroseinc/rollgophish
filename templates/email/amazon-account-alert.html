@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Amazon.com account - Action Required</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f6f6f6;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f6f6f6;">
+        <!-- Header -->
+        <tr>
+            <td style="padding: 20px 0; background-color: #232f3e;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto;">
+                    <tr>
+                        <td style="padding: 0 20px;">
+                            <svg width="103" height="31" viewBox="0 0 103 31" fill="none">
+                                <path d="M63.3 26.3c-7.6 5.6-18.6 8.6-28.1 8.6-13.3 0-25.3-4.9-34.4-13.1-.7-.6-.1-1.5.8-1 11.3 6.6 25.3 10.5 39.7 10.5 9.7 0 20.4-2 30.2-6.2 1.5-.6 2.7 1 1.8 2.2z" fill="#FF9900"/>
+                                <path d="M66.5 22.7c-1-.8-6.4-.4-8.8-.2-.7.1-.8-.5-.2-1 4.3-3 11.4-2.2 12.2-1.1.8 1.1-.2 8.7-4.6 12.3-.7.6-1.3.3-1-.5.9-2.2 2.9-7.1 1.9-8.5z" fill="#FF9900"/>
+                                <path d="M59.9 3.7V1.3c0-.4.3-.6.6-.6h11.2c.3 0 .6.3.6.6v2.1c0 .3-.3.7-.8 1.3L65 13.2c2.5-.1 5.1.3 7.4 1.6.5.3.6.7.7 1.1v2.6c0 .3-.4.7-.8.5-3.5-1.8-8.2-2-12.1.1-.4.2-.8-.2-.8-.5v-2.5c0-.4 0-1 .4-1.6l6.9-9.9h-5.8c-.4 0-.7-.3-.7-.6zm-20.8 16h-3.3c-.3 0-.6-.2-.6-.5V1.4c0-.3.3-.6.7-.6h3.1c.3 0 .6.2.6.5v2.4h.1c.8-2.2 2.3-3.3 4.4-3.3 2.1 0 3.4 1.1 4.3 3.3.8-2.2 2.7-3.3 4.6-3.3 1.4 0 2.9.6 3.8 1.9 1 1.4 .8 3.5.8 5.3l-.1 11.1c0 .3-.3.5-.7.5h-3.3c-.3 0-.6-.2-.6-.5V8.2c0-.7.1-2.5-.1-3.2-.3-1.1-1.1-1.4-2.1-1.4-.9 0-1.8.6-2.2 1.5-.4.9-.4 2.5-.4 3.8v10.8c0 .3-.3.5-.7.5h-3.3c-.3 0-.6-.2-.6-.5V8.2c0-2.3.4-5.6-2.2-5.6-2.6 0-2.5 3-2.5 5.6v11.5c0 .3-.3.5-.7.5zm48.3-18.4c4.9 0 7.6 4.2 7.6 9.6 0 5.2-2.9 9.3-7.6 9.3-4.8 0-7.5-4.2-7.5-9.5 0-5.3 2.7-9.4 7.5-9.4zm.1 3.5c-2.4 0-2.6 3.3-2.6 5.4 0 2.1-.1 6.5 2.5 6.5 2.6 0 2.7-3.6 2.7-5.8 0-1.4-.1-3.1-.5-4.5-.4-1.2-1.1-1.7-2.1-1.7zm13.3 14.9h-3.3c-.3 0-.6-.2-.6-.5V1.4c0-.3.3-.6.7-.6h3.1c.3 0 .5.2.6.4v2.8h.1c1-2.5 2.4-3.6 4.9-3.6 1.6 0 3.2.6 4.2 2.2.9 1.4.9 3.9.9 5.6v11.4c0 .3-.3.5-.7.5h-3.3c-.3 0-.6-.2-.6-.5V8.7c0-2.3.3-5.7-2.5-5.7-.9 0-1.8.6-2.3 1.6-.6 1.2-.6 2.3-.6 3.6v11.4c-.1.3-.4.5-.7.5z" fill="#fff"/>
+                            </svg>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+            <td style="padding: 40px 20px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto; background-color: #ffffff; border: 1px solid #ddd;">
+                    <tr>
+                        <td style="padding: 30px;">
+                            <h1 style="margin: 0 0 20px 0; font-size: 28px; font-weight: 400; color: #111;">
+                                Account Verification Required
+                            </h1>
+
+                            <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 20px; color: #111;">
+                                Hello {{.FirstName}},
+                            </p>
+
+                            <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 20px; color: #111;">
+                                We've detected unusual activity on your Amazon account and have temporarily limited your account access to protect your security.
+                            </p>
+
+                            <!-- Alert Box -->
+                            <div style="background-color: #fff4e5; border-left: 4px solid #ff9900; padding: 16px; margin: 20px 0; border-radius: 2px;">
+                                <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 700; color: #c7511f;">
+                                    ⚠ Unusual Activity Detected
+                                </p>
+                                <p style="margin: 0; font-size: 13px; line-height: 18px; color: #565959;">
+                                    <strong>Issue:</strong> Multiple failed login attempts<br>
+                                    <strong>Location:</strong> Unknown device<br>
+                                    <strong>Date:</strong> Today at 4:23 PM EST<br>
+                                    <strong>Account Email:</strong> {{.Email}}
+                                </p>
+                            </div>
+
+                            <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 20px; color: #111;">
+                                To restore full access to your account and prevent unauthorized purchases, please verify your identity by clicking the button below:
+                            </p>
+
+                            <!-- CTA Button -->
+                            <div style="text-align: center; margin: 30px 0;">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;">
+                                    <tr>
+                                        <td style="background-color: #ff9900; border-radius: 3px;">
+                                            <a href="{{.URL}}" style="display: inline-block; padding: 10px 40px; font-size: 14px; color: #111; text-decoration: none; font-weight: 700;">
+                                                Verify Your Account
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <p style="margin: 0 0 16px 0; font-size: 13px; line-height: 18px; color: #565959;">
+                                Or copy and paste this link into your browser:
+                            </p>
+                            <p style="margin: 0 0 20px 0; font-size: 12px; line-height: 18px; color: #0066c0; word-break: break-all;">
+                                {{.URL}}
+                            </p>
+
+                            <div style="background-color: #f0f2f2; padding: 16px; margin: 20px 0; border-radius: 2px;">
+                                <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: 700; color: #111;">
+                                    Important Security Information:
+                                </p>
+                                <ul style="margin: 0; padding-left: 20px; font-size: 12px; line-height: 18px; color: #565959;">
+                                    <li>Amazon will never ask you to disclose your password</li>
+                                    <li>This link will expire in 24 hours for security</li>
+                                    <li>If you didn't attempt to sign in, secure your account immediately</li>
+                                    <li>Enable two-step verification for added security</li>
+                                </ul>
+                            </div>
+
+                            <p style="margin: 0; font-size: 13px; line-height: 18px; color: #565959;">
+                                We apologize for any inconvenience. This verification helps keep your account safe.
+                            </p>
+
+                            <p style="margin: 16px 0 0 0; font-size: 13px; line-height: 18px; color: #565959;">
+                                Thanks,<br>
+                                <strong>Amazon Security Team</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer Inside Box -->
+                    <tr>
+                        <td style="padding: 20px 30px; background-color: #f0f2f2; border-top: 1px solid #ddd;">
+                            <p style="margin: 0; font-size: 11px; line-height: 16px; color: #565959;">
+                                This message was sent from a notification-only email address that cannot accept incoming email. Please do not reply to this message.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Links -->
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 20px auto 0;">
+                    <tr>
+                        <td style="text-align: center; font-size: 11px; line-height: 16px; color: #565959;">
+                            <a href="#" style="color: #0066c0; text-decoration: none;">Conditions of Use</a> |
+                            <a href="#" style="color: #0066c0; text-decoration: none;">Privacy Notice</a> |
+                            <a href="#" style="color: #0066c0; text-decoration: none;">Help</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 16px; text-align: center; font-size: 11px; line-height: 16px; color: #565959;">
+                            © 2024, Amazon.com, Inc. or its affiliates. All rights reserved.<br>
+                            Amazon, 410 Terry Avenue North, Seattle, WA 98109-5210
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Tracking Pixel -->
+    {{.Tracker}}
+</body>
+</html>
