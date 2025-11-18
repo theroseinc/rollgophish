@@ -1,0 +1,251 @@
+{
+  "smtp_profiles": {
+    "description": "Example SMTP profiles with optimized deliverability settings",
+    "examples": [
+      {
+        "name": "AWS SES - Optimized",
+        "interface_type": "SMTP",
+        "host": "email-smtp.us-east-1.amazonaws.com:587",
+        "username": "YOUR_SMTP_USERNAME",
+        "password": "YOUR_SMTP_PASSWORD",
+        "from_address": "security@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com?subject=unsubscribe>"
+          },
+          {
+            "key": "List-Unsubscribe-Post",
+            "value": "List-Unsubscribe=One-Click"
+          },
+          {
+            "key": "Precedence",
+            "value": "bulk"
+          },
+          {
+            "key": "X-Auto-Response-Suppress",
+            "value": "OOF, AutoReply"
+          }
+        ]
+      },
+      {
+        "name": "SendGrid - Optimized",
+        "interface_type": "SMTP",
+        "host": "smtp.sendgrid.net:587",
+        "username": "apikey",
+        "password": "YOUR_SENDGRID_API_KEY",
+        "from_address": "security@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com>"
+          },
+          {
+            "key": "Precedence",
+            "value": "bulk"
+          },
+          {
+            "key": "X-Priority",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "name": "Mailgun - Optimized",
+        "interface_type": "SMTP",
+        "host": "smtp.mailgun.org:587",
+        "username": "postmaster@mg.example.com",
+        "password": "YOUR_MAILGUN_PASSWORD",
+        "from_address": "security@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com>"
+          },
+          {
+            "key": "Precedence",
+            "value": "bulk"
+          }
+        ]
+      },
+      {
+        "name": "Office 365 - Optimized",
+        "interface_type": "SMTP",
+        "host": "smtp.office365.com:587",
+        "username": "security@example.com",
+        "password": "YOUR_O365_PASSWORD",
+        "from_address": "security@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com>"
+          },
+          {
+            "key": "X-Auto-Response-Suppress",
+            "value": "All"
+          },
+          {
+            "key": "Importance",
+            "value": "Normal"
+          }
+        ]
+      },
+      {
+        "name": "Gmail SMTP - Optimized",
+        "interface_type": "SMTP",
+        "host": "smtp.gmail.com:587",
+        "username": "security@example.com",
+        "password": "YOUR_APP_PASSWORD",
+        "from_address": "security@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com>"
+          },
+          {
+            "key": "Precedence",
+            "value": "bulk"
+          }
+        ]
+      },
+      {
+        "name": "Self-Hosted with DKIM",
+        "interface_type": "SMTP",
+        "host": "mail.example.com:587",
+        "username": "security@example.com",
+        "password": "YOUR_PASSWORD",
+        "from_address": "security@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com?subject=unsubscribe>"
+          },
+          {
+            "key": "List-Unsubscribe-Post",
+            "value": "List-Unsubscribe=One-Click"
+          },
+          {
+            "key": "Precedence",
+            "value": "bulk"
+          },
+          {
+            "key": "X-Auto-Response-Suppress",
+            "value": "OOF, AutoReply"
+          },
+          {
+            "key": "Return-Path",
+            "value": "<bounce@example.com>"
+          },
+          {
+            "key": "Errors-To",
+            "value": "bounce@example.com"
+          }
+        ]
+      },
+      {
+        "name": "High Volume - Multiple Headers",
+        "interface_type": "SMTP",
+        "host": "smtp.example.com:587",
+        "username": "bulk@example.com",
+        "password": "YOUR_PASSWORD",
+        "from_address": "noreply@example.com",
+        "ignore_cert_errors": false,
+        "headers": [
+          {
+            "key": "List-Unsubscribe",
+            "value": "<mailto:unsubscribe@example.com?subject=unsubscribe>, <https://example.com/unsubscribe/{{.RId}}>"
+          },
+          {
+            "key": "List-Unsubscribe-Post",
+            "value": "List-Unsubscribe=One-Click"
+          },
+          {
+            "key": "List-Id",
+            "value": "Security Training <security.example.com>"
+          },
+          {
+            "key": "Precedence",
+            "value": "bulk"
+          },
+          {
+            "key": "X-Auto-Response-Suppress",
+            "value": "OOF, AutoReply"
+          },
+          {
+            "key": "X-Priority",
+            "value": "3"
+          },
+          {
+            "key": "Importance",
+            "value": "Normal"
+          },
+          {
+            "key": "Return-Path",
+            "value": "<bounce@example.com>"
+          },
+          {
+            "key": "Errors-To",
+            "value": "bounce@example.com"
+          },
+          {
+            "key": "Feedback-ID",
+            "value": "campaign:{{.RId}}:example.com"
+          }
+        ]
+      }
+    ]
+  },
+  "header_explanations": {
+    "List-Unsubscribe": "RFC 2369 compliant unsubscribe link. Gmail shows this as an unsubscribe button.",
+    "List-Unsubscribe-Post": "One-click unsubscribe (RFC 8058). Improves deliverability with Gmail.",
+    "List-Id": "Identifies the mailing list. Helps with filtering.",
+    "Precedence": "Set to 'bulk' to indicate bulk email. Helps avoid out-of-office replies.",
+    "X-Auto-Response-Suppress": "Suppresses auto-replies from Exchange/Outlook.",
+    "X-Priority": "Email priority (1=high, 3=normal, 5=low). Use 3 for best deliverability.",
+    "Importance": "Similar to X-Priority. Use 'Normal' for best results.",
+    "Return-Path": "Address for bounce messages. Should be a monitored address.",
+    "Errors-To": "Alternative header for bounce handling.",
+    "Feedback-ID": "Used by ISPs for feedback loops. Format: campaign:id:domain",
+    "X-Entity-Ref-ID": "Unique identifier for the message.",
+    "X-Campaign-ID": "Internal campaign tracking.",
+    "Message-ID": "Automatically added by Gophish. Ensures uniqueness.",
+    "Date": "Automatically added by Gophish. RFC 5322 compliant.",
+    "MIME-Version": "Automatically added. Indicates MIME format support."
+  },
+  "best_practices": [
+    "Always include List-Unsubscribe header for bulk email",
+    "Use List-Unsubscribe-Post for Gmail one-click unsubscribe",
+    "Set Precedence to 'bulk' to avoid auto-replies",
+    "Keep X-Priority at 3 (normal) - don't mark as high priority",
+    "Configure Return-Path to a monitored bounce address",
+    "Use consistent From addresses for better reputation",
+    "Avoid using 'noreply@' addresses - use monitored addresses",
+    "Include both HTML and plain text versions of emails",
+    "Test with mail-tester.com before large campaigns",
+    "Monitor bounce rates and adjust accordingly"
+  ],
+  "template_variables": {
+    "description": "Gophish template variables you can use in headers",
+    "variables": [
+      "{{.FirstName}} - Recipient's first name",
+      "{{.LastName}} - Recipient's last name",
+      "{{.Email}} - Recipient's email address",
+      "{{.Position}} - Recipient's position/title",
+      "{{.RId}} - Unique recipient ID for tracking",
+      "{{.From}} - From address name",
+      "{{.URL}} - Phishing URL",
+      "{{.TrackingURL}} - Tracking pixel URL",
+      "{{.Tracker}} - HTML tracking pixel"
+    ],
+    "example": {
+      "header": "Feedback-ID",
+      "value": "campaign:{{.RId}}:security-training:example.com"
+    }
+  }
+}
