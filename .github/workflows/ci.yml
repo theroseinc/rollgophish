@@ -1,15 +1,48 @@
 name: CI
+=======
 on: [push, pull_request]
 jobs:
 
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+
+jobs:
   build:
-    name: Build
+    name: Build and Test
     runs-on: ubuntu-latest
     strategy:
       matrix:
         goVer: ['1.21', '1.22', '1.23']
 
     steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Go ${{ matrix.goVer }}
+        uses: actions/setup-go@v4
+        with:
+          go-version: ${{ matrix.goVer }}
+
+      - name: Get dependencies
+        run: |
+          go get -v -t -d ./...
+          go get gopkg.in/check.v1
+
+      - name: Build
+        run: go build -v .
+
+      - name: Format Go code
+        run: |
+          go install golang.org/x/tools/cmd/goimports@latest
+          gofmt -s -w .
+          goimports -w .
+
+      - name: Test
+        run: go test -v ./...
+=======
     - name: Set up Go ${{ matrix.goVer }}
       uses: actions/setup-go@v4
       with:
@@ -37,6 +70,17 @@ jobs:
     name: Validate Templates
     runs-on: ubuntu-latest
     steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Validate HTML templates
+        run: python3 scripts/validate_templates.py
+=======
     - name: Check out code
       uses: actions/checkout@v4
 
@@ -47,3 +91,4 @@ jobs:
 
     - name: Validate HTML templates
       run: python3 scripts/validate_templates.py
+
