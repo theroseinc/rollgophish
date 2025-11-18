@@ -1,8 +1,4 @@
 name: CI
-=======
-on: [push, pull_request]
-jobs:
-
 
 on:
   push:
@@ -42,29 +38,6 @@ jobs:
 
       - name: Test
         run: go test -v ./...
-=======
-    - name: Set up Go ${{ matrix.goVer }}
-      uses: actions/setup-go@v4
-      with:
-        go-version: ${{ matrix.goVer }}
-      id: go
-
-    - name: Check out code into the Go module directory
-      uses: actions/checkout@v4
-
-    - name: Get dependencies
-      run: |
-        go get -v -t -d ./...
-        go get gopkg.in/check.v1
-
-    - name: Build
-      run: go build -v .
-
-    - name: Format
-      run: diff -u <(echo -n) <(gofmt -d .)
-
-    - name: Test
-      run: go test -v ./...
 
   template-validation:
     name: Validate Templates
@@ -80,15 +53,3 @@ jobs:
 
       - name: Validate HTML templates
         run: python3 scripts/validate_templates.py
-=======
-    - name: Check out code
-      uses: actions/checkout@v4
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.11'
-
-    - name: Validate HTML templates
-      run: python3 scripts/validate_templates.py
-
