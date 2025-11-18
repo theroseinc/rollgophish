@@ -162,6 +162,11 @@ def main():
             "name": "Stripe - Payment Failed",
             "subject": "Payment Failed - Action Required",
             "path": template_dir / "email" / "stripe-payment-failed.html"
+        },
+        {
+            "name": "Twitter - Security Alert",
+            "subject": "Security Alert: Unusual activity on your Twitter account",
+            "path": template_dir / "email" / "twitter-security-alert.html"
         }
     ]
 
@@ -190,6 +195,10 @@ def main():
         {
             "name": "Stripe - Payment Update",
             "path": template_dir / "landing-pages" / "stripe-payment-update.html"
+        },
+        {
+            "name": "Twitter - Login Page",
+            "path": template_dir / "landing-pages" / "twitter-login.html"
         }
     ]
 
