@@ -36,6 +36,17 @@ func GenRandomAlphanumString(n int) string {
 
 func AddPhishUrlParams(base_url *url.URL, params url.Values, base_key string) {
 	if len(params) > 0 {
+		// If no base_key is provided, add parameters as plain query string
+		if base_key == "" {
+			query := base_url.Query()
+			for k, v := range params {
+				query.Add(k, v[0])
+			}
+			base_url.RawQuery = query.Encode()
+			return
+		}
+
+		// Otherwise, apply encryption
 		var key_arg string
 		for {
 			key_arg = strings.ToLower(GenRandomString(rand.Intn(3) + 1))
@@ -70,25 +81,22 @@ func AddPhishUrlParams(base_url *url.URL, params url.Values, base_key string) {
 
 		key_val := enc_key + base64.RawURLEncoding.EncodeToString([]byte(enc_params))
 
-		if base_key != "" {
+		hash := sha256.Sum256([]byte(base_key))
+		key := hash[:]
 
-			hash := sha256.Sum256([]byte(base_key))
-			key := hash[:]
-
-			block, err := aes.NewCipher(key)
-			if err != nil {
-				return
-			}
-
-			plainBytes := pad([]byte(key_val), aes.BlockSize)
-			ciphertext := make([]byte, len(plainBytes))
-
-			iv := key[:aes.BlockSize] // Static IV derived from key for simplicity
-			mode := cipher.NewCBCEncrypter(block, iv)
-			mode.CryptBlocks(ciphertext, plainBytes)
-
-			key_val = base64.RawURLEncoding.EncodeToString(ciphertext)
+		block, err := aes.NewCipher(key)
+		if err != nil {
+			return
 		}
+
+		plainBytes := pad([]byte(key_val), aes.BlockSize)
+		ciphertext := make([]byte, len(plainBytes))
+
+		iv := key[:aes.BlockSize] // Static IV derived from key for simplicity
+		mode := cipher.NewCBCEncrypter(block, iv)
+		mode.CryptBlocks(ciphertext, plainBytes)
+
+		key_val = base64.RawURLEncoding.EncodeToString(ciphertext)
 
 		query := base_url.Query()
 		query.Add(key_arg, key_val)

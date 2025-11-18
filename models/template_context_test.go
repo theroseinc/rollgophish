@@ -39,10 +39,10 @@ func (s *ModelsSuite) TestNewTemplateContext(c *check.C) {
 		EncryptionKey: "",
 	}
 	expected := PhishingTemplateContext{
-		URL:           fmt.Sprintf("%s?rid=%s", ctx.URL, r.RId),
+		URL:           fmt.Sprintf("%s?email=%s&fname=%s&lname=%s&rid=%s", ctx.URL, "foo%40bar.com", r.FirstName, r.LastName, r.RId),
 		BaseURL:       ctx.URL,
 		BaseRecipient: r.BaseRecipient,
-		TrackingURL:   fmt.Sprintf("%s/track?rid=%s", ctx.URL, r.RId),
+		TrackingURL:   fmt.Sprintf("%s?o=track&rid=%s", ctx.URL, r.RId),
 		From:          "From Address",
 		RId:           r.RId,
 	}

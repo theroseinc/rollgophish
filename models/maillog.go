@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/gophish/gomail"
+	"github.com/gophish/gophish/config"
 	log "github.com/gophish/gophish/logger"
 	"github.com/gophish/gophish/mailer"
 )
@@ -201,6 +202,12 @@ func (m *MailLog) Generate(msg *gomail.Message) error {
 		return err
 	}
 	msg.SetHeader("Message-Id", messageID)
+
+	// Add transparency headers
+	msg.SetHeader("X-Mailer", config.ServerName)
+	if conf != nil {
+		msg.SetHeader("X-Gophish-Contact", conf.ContactAddress)
+	}
 
 	// Parse the customHeader templates
 	for _, header := range c.SMTP.Headers {
