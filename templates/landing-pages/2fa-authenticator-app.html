@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticator App Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            max-width: 480px;
+            width: 100%;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .icon-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 201, 255, 0.3);
+        }
+
+        .icon-container svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #666666;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f7f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #333333;
+        }
+
+        .app-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0f7fa 0%, #e1f5fe 100%);
+            border-left: 4px solid #00acc1;
+            padding: 16px;
+            margin-bottom: 32px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            font-size: 13px;
+            color: #006064;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .info-box strong {
+            color: #004d40;
+        }
+
+        .code-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .code-input-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .code-input {
+            width: 100%;
+            padding: 18px 50px 18px 18px;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 8px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-input:focus {
+            outline: none;
+            border-color: #00c9ff;
+            box-shadow: 0 0 0 4px rgba(0, 201, 255, 0.1);
+        }
+
+        .code-input::placeholder {
+            color: #d1d5db;
+            font-size: 20px;
+            letter-spacing: 4px;
+        }
+
+        .paste-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #00c9ff;
+            cursor: pointer;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .paste-btn:hover {
+            color: #0099cc;
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 201, 255, 0.3);
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 201, 255, 0.4);
+        }
+
+        .verify-btn:active {
+            transform: translateY(0);
+        }
+
+        .verify-btn:disabled {
+            background: linear-gradient(135deg, #cbd5e0 0%, #e2e8f0 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .alternative-section {
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid #e1e4e8;
+        }
+
+        .alternative-section p {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 12px;
+        }
+
+        .alternative-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .alt-method-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            color: #333333;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .alt-method-btn:hover {
+            background-color: #f7f8fa;
+            border-color: #00c9ff;
+            color: #00c9ff;
+        }
+
+        .help-links {
+            margin-top: 24px;
+            font-size: 13px;
+        }
+
+        .help-links a {
+            color: #00c9ff;
+            text-decoration: none;
+        }
+
+        .help-links a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background-color: #fee;
+            border: 1px solid #fcc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #c33;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #e6f7ed;
+            border: 1px solid #99e1b8;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #2d7a4f;
+            display: none;
+        }
+
+        .hint-text {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .code-input {
+                font-size: 20px;
+                letter-spacing: 6px;
+            }
+
+            .app-badges {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12" y2="18"/>
+                <path d="M8 6h8"/>
+                <path d="M8 10h8"/>
+                <path d="M8 14h5"/>
+            </svg>
+        </div>
+
+        <h1>Authenticator Verification</h1>
+        <p class="subtitle">
+            Open your authenticator app and enter the 6-digit verification code to complete sign-in.
+        </p>
+
+        <div class="app-badges">
+            <div class="app-badge">
+                <svg viewBox="0 0 24 24" fill="#34a853">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span>Google Authenticator</span>
+            </div>
+            <div class="app-badge">
+                <svg viewBox="0 0 24 24" fill="#0078d4">
+                    <rect width="24" height="24" fill="#0078d4"/>
+                    <rect x="11" y="11" width="10" height="10" fill="#50e6ff"/>
+                    <rect x="3" y="11" width="7" height="10" fill="#ffffff"/>
+                    <rect x="11" y="3" width="10" height="7" fill="#ffffff"/>
+                    <rect x="3" y="3" width="7" height="7" fill="#f25022"/>
+                </svg>
+                <span>Microsoft Authenticator</span>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <p>
+                <strong>🔐 Enhanced Security:</strong> Your authenticator app generates time-based codes that change every 30 seconds, providing an additional layer of protection for your account.
+            </p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            Invalid verification code. Please check your authenticator app and try again.
+        </div>
+
+        <div class="success-message" id="successMessage">
+            Code verified successfully! Signing you in...
+        </div>
+
+        <form id="authForm" method="POST" action="">
+            <div class="code-label">Enter 6-digit code</div>
+            <div class="code-input-wrapper">
+                <input
+                    type="text"
+                    class="code-input"
+                    id="authCode"
+                    name="auth_code"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    placeholder="000000"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                    autofocus
+                >
+                <button type="button" class="paste-btn" id="pasteBtn">PASTE</button>
+            </div>
+            <div class="hint-text">
+                💡 Codes refresh every 30 seconds in your authenticator app
+            </div>
+
+            <button type="submit" class="verify-btn" id="verifyBtn" disabled>
+                Verify and Continue
+            </button>
+        </form>
+
+        <div class="alternative-section">
+            <p>Having trouble?</p>
+            <div class="alternative-methods">
+                <a href="#" class="alt-method-btn">Use a different verification method</a>
+                <a href="#" class="alt-method-btn">Use backup codes</a>
+            </div>
+        </div>
+
+        <div class="help-links">
+            <a href="#">Lost access to your authenticator app?</a> •
+            <a href="#">Contact support</a>
+        </div>
+    </div>
+
+    <script>
+        const codeInput = document.getElementById('authCode');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const pasteBtn = document.getElementById('pasteBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        // Enable/disable verify button based on input
+        codeInput.addEventListener('input', (e) => {
+            // Only allow numbers
+            e.target.value = e.target.value.replace(/\D/g, '');
+
+            // Enable button if 6 digits entered
+            verifyBtn.disabled = e.target.value.length !== 6;
+
+            // Hide error message on new input
+            errorMessage.style.display = 'none';
+        });
+
+        // Paste button functionality
+        pasteBtn.addEventListener('click', async () => {
+            try {
+                const text = await navigator.clipboard.readText();
+                const code = text.replace(/\D/g, '').substring(0, 6);
+
+                if (code.length === 6) {
+                    codeInput.value = code;
+                    verifyBtn.disabled = false;
+                    codeInput.focus();
+                }
+            } catch (err) {
+                // Fallback if clipboard API not available
+                codeInput.focus();
+            }
+        });
+
+        // Form submission
+        document.getElementById('authForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            errorMessage.style.display = 'none';
+            const code = codeInput.value;
+
+            // Create FormData object
+            var formData = new FormData();
+            formData.append('auth_code', code);
+            formData.append('verification_method', '2fa_authenticator');
+
+            // Disable input during submission
+            codeInput.disabled = true;
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Verifying...';
+
+            // Submit to Gophish
+            fetch(window.location.href, {
+                method: 'POST',
+                body: formData
+            }).then(function(response) {
+                // Show success message
+                successMessage.style.display = 'block';
+
+                // Redirect after delay
+                setTimeout(function() {
+                    // In a real phishing scenario, this would redirect to the legitimate site
+                    // or a convincing "account verified" page
+                    window.location.href = '/';
+                }, 1500);
+            }).catch(function(error) {
+                // Show error and re-enable
+                errorMessage.style.display = 'block';
+                codeInput.disabled = false;
+                codeInput.value = '';
+                codeInput.focus();
+                verifyBtn.disabled = true;
+                verifyBtn.textContent = 'Verify and Continue';
+            });
+        });
+
+        // Auto-submit when 6 digits are entered (optional, can be disabled)
+        codeInput.addEventListener('input', (e) => {
+            if (e.target.value.length === 6) {
+                // Optional: auto-submit after a short delay
+                // setTimeout(() => {
+                //     document.getElementById('authForm').dispatchEvent(new Event('submit'));
+                // }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

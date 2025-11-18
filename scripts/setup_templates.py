@@ -148,25 +148,93 @@ def main():
     print_header("Installing Email Templates")
 
     email_templates = [
+        # Microsoft 365
         {
             "name": "Microsoft 365 - Security Alert",
             "subject": "Unusual sign-in activity detected",
             "path": template_dir / "email" / "microsoft365-security-alert.html"
         },
         {
+            "name": "Microsoft 365 - Password Reset",
+            "subject": "Password reset request for your Microsoft account",
+            "path": template_dir / "email" / "microsoft365-password-reset.html"
+        },
+        # Gmail/Google
+        {
             "name": "Gmail - Security Alert",
             "subject": "Security alert: New sign-in",
             "path": template_dir / "email" / "gmail-security-alert.html"
         },
         {
+            "name": "Gmail - Password Reset",
+            "subject": "Reset your Google Account password",
+            "path": template_dir / "email" / "gmail-password-reset.html"
+        },
+        # LinkedIn
+        {
+            "name": "LinkedIn - Password Reset",
+            "subject": "Reset your LinkedIn password",
+            "path": template_dir / "email" / "linkedin-password-reset.html"
+        },
+        # PayPal
+        {
+            "name": "PayPal - Password Reset",
+            "subject": "Password Reset Request",
+            "path": template_dir / "email" / "paypal-password-reset.html"
+        },
+        # Slack
+        {
+            "name": "Slack - Password Reset",
+            "subject": "Reset your Slack password",
+            "path": template_dir / "email" / "slack-password-reset.html"
+        },
+        # Stripe
+        {
             "name": "Stripe - Payment Failed",
             "subject": "Payment Failed - Action Required",
             "path": template_dir / "email" / "stripe-payment-failed.html"
         },
+        # Twitter/X
         {
             "name": "Twitter - Security Alert",
             "subject": "Security Alert: Unusual activity on your Twitter account",
             "path": template_dir / "email" / "twitter-security-alert.html"
+        },
+        # Instagram
+        {
+            "name": "Instagram - Security Alert",
+            "subject": "We Detected Unusual Activity on Your Instagram",
+            "path": template_dir / "email" / "instagram-security-alert.html"
+        },
+        # Amazon
+        {
+            "name": "Amazon - Account Alert",
+            "subject": "Action Required: Verify Your Amazon Account",
+            "path": template_dir / "email" / "amazon-account-alert.html"
+        },
+        # Banking - Chase
+        {
+            "name": "Chase Bank - Fraud Alert",
+            "subject": "URGENT: Suspicious Activity on Your Chase Account",
+            "path": template_dir / "email" / "chase-fraud-alert.html"
+        },
+        # Banking - Wells Fargo
+        {
+            "name": "Wells Fargo - Fraud Alert",
+            "subject": "Fraud Alert: Immediate Action Required",
+            "path": template_dir / "email" / "wellsfargo-fraud-alert.html"
+        },
+        # Banking - Bank of America
+        {
+            "name": "Bank of America - Account Alert",
+            "subject": "Important: Unusual Activity Detected",
+            "path": template_dir / "email" / "bankofamerica-account-alert.html"
+        },
+        # Zoom
+        {
+            "name": "Zoom - Meeting Invitation",
+            "subject": "You're invited to a Zoom meeting",
+            "path": template_dir / "email" / "zoom-meeting-invite.html"
         }
     ]
 
@@ -184,6 +252,7 @@ def main():
     print_header("Installing Landing Pages")
 
     landing_pages = [
+        # Platform Logins
         {
             "name": "Microsoft 365 - Login Page",
             "path": template_dir / "landing-pages" / "microsoft365-login.html"
@@ -199,6 +268,46 @@ def main():
         {
             "name": "Twitter - Login Page",
             "path": template_dir / "landing-pages" / "twitter-login.html"
+        },
+        {
+            "name": "Instagram - Login Page",
+            "path": template_dir / "landing-pages" / "instagram-login.html"
+        },
+        {
+            "name": "Amazon - Sign In",
+            "path": template_dir / "landing-pages" / "amazon-signin.html"
+        },
+        # Banking Logins
+        {
+            "name": "Chase Bank - Sign In",
+            "path": template_dir / "landing-pages" / "chase-signin.html"
+        },
+        {
+            "name": "Wells Fargo - Sign On",
+            "path": template_dir / "landing-pages" / "wellsfargo-signin.html"
+        },
+        {
+            "name": "Bank of America - Sign In",
+            "path": template_dir / "landing-pages" / "bankofamerica-signin.html"
+        },
+        # 2FA/MFA Pages
+        {
+            "name": "2FA - OTP Code Entry",
+            "path": template_dir / "landing-pages" / "2fa-otp-code.html"
+        },
+        {
+            "name": "2FA - Authenticator App",
+            "path": template_dir / "landing-pages" / "2fa-authenticator-app.html"
+        },
+        # Zoom
+        {
+            "name": "Zoom - Join Meeting",
+            "path": template_dir / "landing-pages" / "zoom-join-meeting.html"
+        },
+        # Password Reset
+        {
+            "name": "Generic - Password Reset",
+            "path": template_dir / "landing-pages" / "password-reset-generic.html"
         }
     ]
 

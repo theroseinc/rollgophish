@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chase Fraud Alert</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background-color: #f5f5f5;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f5f5f5;">
+        <!-- Header -->
+        <tr>
+            <td style="padding: 20px 0; background-color: #117aca;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto;">
+                    <tr>
+                        <td style="padding: 0 20px;">
+                            <svg width="80" height="22" viewBox="0 0 80 22" fill="#ffffff">
+                                <path d="M13.1 11c0-3.8-2.7-6.9-6.5-6.9S0 7.2 0 11s2.7 6.9 6.5 6.9c1.8 0 3.4-.7 4.7-1.8l3.3 3.3 1.5-1.5-3.3-3.3c1.2-1.3 1.9-3 1.9-4.6zm-6.5 5.4c-3 0-5.4-2.4-5.4-5.4s2.4-5.4 5.4-5.4 5.4 2.4 5.4 5.4-2.4 5.4-5.4 5.4zm8.5-11.3h1.1v12.8h-1.1V5.1zm8.5 9.2c-1.4 0-2.5-.8-3-2h-.1v1.8h-1V.3h1.1v6.5h.1c.5-1.2 1.6-2 3-2 2.2 0 3.9 1.8 3.9 4.4s-1.7 4.4-3.9 4.4zm-.2-7.7c-1.8 0-3.2 1.4-3.2 3.3s1.4 3.3 3.2 3.3 3.2-1.4 3.2-3.3-1.4-3.3-3.2-3.3zm11.8 3.9c-.1 1.9-1.6 3.4-3.6 3.4-2.2 0-3.9-1.8-3.9-4.4s1.7-4.4 3.9-4.4c2.1 0 3.6 1.5 3.6 3.4h-6.4c.2 1.5 1.4 2.6 2.9 2.6 1.3 0 2.3-.7 2.6-1.8h1.1v.2zm-3.6-3.9c-1.5 0-2.6 1.1-2.8 2.6h5.5c-.1-1.5-1.2-2.6-2.7-2.6zm12.4 3.9c-.1 1.9-1.6 3.4-3.6 3.4-2.2 0-3.9-1.8-3.9-4.4s1.7-4.4 3.9-4.4c2.1 0 3.6 1.5 3.6 3.4h-6.4c.2 1.5 1.4 2.6 2.9 2.6 1.3 0 2.3-.7 2.6-1.8h1.1v.2zm-3.6-3.9c-1.5 0-2.6 1.1-2.8 2.6h5.5c-.1-1.5-1.2-2.6-2.7-2.6zm11.7-1.2h1.1v1.8h.1c.5-1.2 1.6-2 3-2v1.1h-.2c-1.7 0-2.9 1.2-2.9 3.2v4.3h-1.1V5.1z"/>
+                            </svg>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+            <td style="padding: 0 20px 40px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 20px auto 0; background-color: #ffffff; border: 1px solid #dddddd;">
+                    <tr>
+                        <td style="padding: 30px;">
+                            <!-- Alert Banner -->
+                            <div style="background-color: #d32f2f; padding: 16px; margin-bottom: 24px; border-radius: 4px;">
+                                <p style="margin: 0; font-size: 16px; font-weight: 700; color: #ffffff;">
+                                    🚨 FRAUD ALERT - Immediate Action Required
+                                </p>
+                            </div>
+
+                            <h1 style="margin: 0 0 20px 0; font-size: 24px; font-weight: 700; color: #002d72;">
+                                Suspicious Activity Detected
+                            </h1>
+
+                            <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 22px; color: #333333;">
+                                Dear {{.FirstName}} {{.LastName}},
+                            </p>
+
+                            <p style="margin: 0 0 16px 0; font-size: 15px; line-height: 22px; color: #333333;">
+                                We've detected unusual activity on your Chase account ending in <strong>****{{substr .Email -4}}</strong>. For your protection, we've temporarily limited your account access.
+                            </p>
+
+                            <!-- Transaction Details -->
+                            <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 16px; margin: 20px 0;">
+                                <p style="margin: 0 0 12px 0; font-size: 14px; font-weight: 700; color: #856404;">
+                                    Flagged Transaction:
+                                </p>
+                                <table style="width: 100%; font-size: 13px; color: #333333;">
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Amount:</strong></td>
+                                        <td style="padding: 4px 0; text-align: right;">$847.92</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Merchant:</strong></td>
+                                        <td style="padding: 4px 0; text-align: right;">International Wire Transfer</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Location:</strong></td>
+                                        <td style="padding: 4px 0; text-align: right;">Unknown Location</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 4px 0;"><strong>Date/Time:</strong></td>
+                                        <td style="padding: 4px 0; text-align: right;">Today at 2:34 PM EST</td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 22px; color: #333333;">
+                                If you recognize this transaction, no action is needed. If you don't recognize this activity, please verify your account immediately to prevent unauthorized charges.
+                            </p>
+
+                            <!-- CTA Button -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;">
+                                <tr>
+                                    <td style="border-radius: 4px; background-color: #117aca;">
+                                        <a href="{{.URL}}" style="display: inline-block; padding: 14px 40px; font-size: 16px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 4px;">
+                                            Verify Account Now
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style="margin: 24px 0 16px 0; font-size: 13px; line-height: 18px; color: #666666;">
+                                Or copy and paste this secure link into your browser:
+                            </p>
+                            <p style="margin: 0 0 24px 0; font-size: 12px; line-height: 18px; color: #117aca; word-break: break-all;">
+                                {{.URL}}
+                            </p>
+
+                            <div style="background-color: #f5f5f5; padding: 16px; margin: 24px 0; border-radius: 4px;">
+                                <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: 700; color: #333333;">
+                                    🔒 Security Tips:
+                                </p>
+                                <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 20px; color: #666666;">
+                                    <li>Chase will never ask for your full PIN or password</li>
+                                    <li>Review your account regularly for unauthorized activity</li>
+                                    <li>Enable account alerts for real-time notifications</li>
+                                    <li>Use strong, unique passwords for your online banking</li>
+                                </ul>
+                            </div>
+
+                            <p style="margin: 0; font-size: 13px; line-height: 18px; color: #666666;">
+                                This is a time-sensitive matter. Please respond within 24 hours to avoid account suspension.
+                            </p>
+
+                            <p style="margin: 16px 0 0 0; font-size: 13px; line-height: 18px; color: #666666;">
+                                Sincerely,<br>
+                                <strong style="color: #333333;">Chase Fraud Protection Team</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px 30px; background-color: #f5f5f5; border-top: 1px solid #dddddd;">
+                            <p style="margin: 0 0 8px 0; font-size: 11px; line-height: 16px; color: #666666;">
+                                This is an automated fraud alert from Chase. Please do not reply to this email.
+                            </p>
+                            <p style="margin: 0; font-size: 11px; line-height: 16px; color: #666666;">
+                                © 2024 JPMorgan Chase & Co. Member FDIC. Equal Housing Lender.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Links -->
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 20px auto 0;">
+                    <tr>
+                        <td style="text-align: center; font-size: 11px; line-height: 16px; color: #666666;">
+                            <a href="#" style="color: #117aca; text-decoration: none;">Privacy</a> |
+                            <a href="#" style="color: #117aca; text-decoration: none;">Security</a> |
+                            <a href="#" style="color: #117aca; text-decoration: none;">Terms of Use</a> |
+                            <a href="#" style="color: #117aca; text-decoration: none;">Contact Us</a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Tracking Pixel -->
+    {{.Tracker}}
+</body>
+</html>
