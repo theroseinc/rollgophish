@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Alert - Instagram</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #fafafa;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #fafafa;">
+        <tr>
+            <td style="padding: 40px 20px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto; background-color: #ffffff; border: 1px solid #dbdbdb; border-radius: 3px;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="padding: 32px 40px; text-align: center; border-bottom: 1px solid #dbdbdb;">
+                            <svg width="175" height="51" viewBox="0 0 175 51">
+                                <defs>
+                                    <linearGradient id="instagramGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#833AB4"/>
+                                        <stop offset="50%" style="stop-color:#FD1D1D"/>
+                                        <stop offset="100%" style="stop-color:#FCB045"/>
+                                    </linearGradient>
+                                </defs>
+                                <text x="0" y="35" font-family="'Billabong', 'Brush Script MT', cursive" font-size="40" fill="url(#instagramGradient)">Instagram</text>
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding: 32px 40px;">
+                            <h1 style="margin: 0 0 24px 0; font-size: 24px; font-weight: 600; color: #262626; text-align: center;">
+                                We Detected Unusual Activity
+                            </h1>
+
+                            <p style="margin: 0 0 16px 0; font-size: 16px; line-height: 24px; color: #262626;">
+                                Hi {{.FirstName}},
+                            </p>
+
+                            <p style="margin: 0 0 16px 0; font-size: 16px; line-height: 24px; color: #262626;">
+                                We noticed a login attempt to your Instagram account from a device or location we don't recognize.
+                            </p>
+
+                            <!-- Alert Box -->
+                            <div style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border-radius: 8px; padding: 2px; margin: 24px 0;">
+                                <div style="background-color: #ffffff; border-radius: 6px; padding: 20px;">
+                                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                                        <tr>
+                                            <td style="padding-right: 16px; vertical-align: top;">
+                                                <div style="width: 48px; height: 48px; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                                                    ⚠️
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #262626;">
+                                                    Suspicious Login Detected
+                                                </p>
+                                                <p style="margin: 0; font-size: 14px; line-height: 20px; color: #737373;">
+                                                    <strong>Device:</strong> Unknown Device<br>
+                                                    <strong>Location:</strong> Unknown Location<br>
+                                                    <strong>Time:</strong> Today at 3:42 PM
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <p style="margin: 0 0 24px 0; font-size: 16px; line-height: 24px; color: #262626;">
+                                If this was you, you can safely ignore this email. If you don't recognize this activity, please secure your account immediately.
+                            </p>
+
+                            <!-- CTA Button -->
+                            <div style="text-align: center; margin: 32px 0;">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;">
+                                    <tr>
+                                        <td style="border-radius: 8px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
+                                            <a href="{{.URL}}" style="display: inline-block; padding: 12px 40px; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px;">
+                                                Secure Your Account
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <p style="margin: 24px 0 0 0; font-size: 14px; line-height: 20px; color: #737373; text-align: center;">
+                                Or visit this link:<br>
+                                <a href="{{.URL}}" style="color: #0095f6; word-break: break-all;">{{.URL}}</a>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Security Tips -->
+                    <tr>
+                        <td style="padding: 24px 40px; background-color: #fafafa; border-top: 1px solid #dbdbdb;">
+                            <p style="margin: 0 0 12px 0; font-size: 14px; font-weight: 600; color: #262626;">
+                                🔒 Security Tips:
+                            </p>
+                            <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 22px; color: #737373;">
+                                <li>Never share your password with anyone</li>
+                                <li>Enable two-factor authentication</li>
+                                <li>Use a strong, unique password</li>
+                                <li>Review login activity regularly</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 24px 40px; background-color: #fafafa; border-top: 1px solid #dbdbdb;">
+                            <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 18px; color: #8e8e8e; text-align: center;">
+                                This message was sent to <strong>{{.Email}}</strong>. If you don't recognize this activity, please change your password immediately.
+                            </p>
+                            <p style="margin: 0; font-size: 12px; line-height: 18px; color: #8e8e8e; text-align: center;">
+                                © 2024 Instagram from Meta
+                            </p>
+                            <p style="margin: 8px 0 0 0; font-size: 11px; line-height: 16px; color: #8e8e8e; text-align: center;">
+                                <a href="#" style="color: #8e8e8e; text-decoration: none;">Help Center</a> •
+                                <a href="#" style="color: #8e8e8e; text-decoration: none;">Terms</a> •
+                                <a href="#" style="color: #8e8e8e; text-decoration: none;">Privacy Policy</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Tracking Pixel -->
+    {{.Tracker}}
+</body>
+</html>
